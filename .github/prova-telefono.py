@@ -27,10 +27,10 @@ def finche(cosa, prova, sec=45):
     fine = time.time() + sec
     while time.time() < fine:
         n = nodi()
-        # Il telefono virtuale, appena acceso, a volte blocca la sua schermata iniziale: si aspetta. Se si blocca la nostra app, la prova fallisce.
+        # Il telefono virtuale, appena acceso, a volte blocca la sua schermata iniziale: si chiude. Se si blocca la nostra app, la prova fallisce.
         if any("isn't responding" in t[0] and 'Contenuti' not in t[0] for t in n):
-            w = next((t for t in n if t[0] == 'Wait'), None)
-            if w: adb('shell', 'input', 'tap', str(w[1]), str(w[2])); time.sleep(5); continue
+            w = next((t for t in n if t[0] == 'Close app'), None)
+            if w: adb('shell', 'input', 'tap', str(w[1]), str(w[2])); time.sleep(3); avvia(); continue
         # Su Android 8 virtuale c'è solo un browser di prova, che si chiude da solo sulle pagine vere: si toglie il suo avviso.
         if any('has stopped' in t[0] and 'Contenuti' not in t[0] for t in n): adb('shell', 'input', 'keyevent', 'BACK'); time.sleep(1); avvia(); continue
         r = prova(n)
