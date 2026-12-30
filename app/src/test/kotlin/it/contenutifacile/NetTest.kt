@@ -63,7 +63,7 @@ class NetTest {
     }
 
     @Test fun savedAndReadBack() {
-        val s = Settings(listOf(Interest("golf", Weight.MORE)), KNOWN, DISCOVERY.take(1), 12, 3, 45, false, "k")
+        val s = Settings(listOf(Interest("golf", Weight.MORE)), KNOWN, DISCOVERY.take(1), 12, 3, 45, false, true, "k")
         assertEquals(s, settings(s.json()))
         val e = Edition("2026-12-30", listOf(Item("https://a", "t", "s", true, 5, "https://i", "t", false, true, "golf", true), Item("https://b", "u", "s", false)), listOf("x"), setOf("https://a"))
         assertEquals(e, edition(e.json()))
