@@ -31,6 +31,8 @@ def finche(cosa, prova, sec=45):
         if any("isn't responding" in t[0] and 'Contenuti' not in t[0] for t in n):
             w = next((t for t in n if t[0] == 'Wait'), None)
             if w: adb('shell', 'input', 'tap', str(w[1]), str(w[2])); time.sleep(5); continue
+        # Su Android 8 virtuale c'è solo un browser di prova, che si chiude da solo sulle pagine vere: si toglie il suo avviso.
+        if any('has stopped' in t[0] and 'Contenuti' not in t[0] for t in n): adb('shell', 'input', 'keyevent', 'BACK'); time.sleep(1); avvia(); continue
         r = prova(n)
         if r: return r
         time.sleep(1)
