@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Giornale Esempio</title><link>https://giornale.example</link><atom:link href="https://giornale.example/rss" rel="self"/>
+<item><title>Il circolo di golf che ha riaperto dopo vent&amp;#8217;anni</title><link>http://giornale.example/sport/golf-riaperto</link><description><![CDATA[<p>Una storia <b>inventata</b>.</p>]]></description><pubDate>Wed, 30 Dec 2026 14:55:43 +0000</pubDate><media:thumbnail url="https://img.example/golf.jpg"/></item>
+<item><title>Che cosa è successo ieri in centro città</title><link>https://giornale.example/cronaca/2026/centro</link><description>Sul golfo c'era vento.</description><category>Città</category><category>Ieri</category><pubDate>Wed, 30 Dec 2026 10:00:00 +0100</pubDate><enclosure url="https://img.example/centro.jpg" type="image/jpeg" length="1"/></item>
+<item><title>Un podcast con allegato</title><link>https://giornale.example/podcast</link><enclosure url="https://img.example/a.mp3" type="audio/mpeg" length="1"/><pubDate>una data sbagliata</pubDate></item>
+<item><title>Senza indirizzo</title></item>
+<item><title>Indirizzo strano</title><link>javascript:alert(1)</link></item>
+</channel></rss>

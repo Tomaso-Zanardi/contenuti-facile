@@ -1,0 +1,8 @@
+<resources>
+    <color name="ink">#14201C</color>
+    <color name="act">#0B6B4F</color>
+    <style name="Theme.Contenuti" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

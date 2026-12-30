@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+<title>Canale di Caio</title><link rel="alternate" href="https://www.youtube.com/channel/x"/>
+<entry><id>yt:video:aaa</id><title>Tre gattini scoprono le scale</title><link rel="alternate" href="https://www.youtube.com/watch?v=aaa"/><author><name>Caio</name></author><published>2026-12-28T12:02:37+00:00</published><updated>2026-12-29T17:39:45+00:00</updated>
+<media:group><media:title>Tre gattini scoprono le scale</media:title><media:content url="https://www.youtube.com/v/aaa" type="application/x-shockwave-flash"/><media:thumbnail url="https://i1.ytimg.com/vi/aaa/hqdefault.jpg" width="480" height="360"/><media:description>Sponsor: mazze da golf</media:description></media:group></entry>
+</feed>
