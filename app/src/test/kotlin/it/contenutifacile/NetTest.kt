@@ -73,6 +73,7 @@ class NetTest {
     @Test fun findingByName() = runBlocking {
         for (n in listOf("il post", "Il Post ", "ilpost.it", "https://www.ilpost.it/")) assertEquals("Il Post", findPaper(n).name)
         for (n in listOf("Repubblica", "la repubblica", "repubblica.it")) assertEquals("la Repubblica", findPaper(n).name)
+        for ((n, name) in mapOf("Internazionale" to "Internazionale", "stampa" to "La Stampa", "il sole 24 ore" to "Il Sole 24 Ore", "ilfattoquotidiano.it" to "Il Fatto Quotidiano", "open" to "Open")) assertEquals(name, findPaper(n).name)
         assertEquals(Kind.CHANNEL, findChannel("nova lectio").kind)
         assertTrue(runCatching { findPaper("giornale sconosciuto") }.exceptionOrNull()!!.message!!.startsWith("Non lo conosco per nome"))
     }

@@ -60,6 +60,14 @@ val KNOWN = listOf(
     Source("Il Post", Kind.SITEMAP, "https://www.ilpost.it/sitemaps/sitemap-posts-index.xml"),
     Source("la Repubblica", Kind.RSS, "https://www.repubblica.it/rss/homepage/rss2.0.xml"),
     Source("ANSA", Kind.RSS, "https://www.ansa.it/sito/ansait_rss.xml"),
+    Source("Internazionale", Kind.RSS, "https://www.internazionale.it/sitemaps/rss.xml"),
+    Source("La Stampa", Kind.RSS, "https://www.lastampa.it/rss/copertina.xml"),
+    Source("Il Sole 24 Ore", Kind.RSS, "https://www.ilsole24ore.com/rss/italia.xml"),
+    Source("Il Fatto Quotidiano", Kind.RSS, "https://www.ilfattoquotidiano.it/feed/"),
+    Source("Domani", Kind.RSS, "https://www.editorialedomani.it/rss"),
+    Source("Fanpage", Kind.RSS, "https://www.fanpage.it/feed/"),
+    Source("Open", Kind.RSS, "https://www.open.online/feed/"),
+    // Corriere e Gazzetta no: i loro elenchi pubblici sono fermi da anni. Per indirizzo passano da Google News.
     Source("Nova Lectio", Kind.CHANNEL, "UCRCWJCFoZUvkkWzIqzfBy6g"),
 )
 

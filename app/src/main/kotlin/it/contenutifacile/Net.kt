@@ -217,8 +217,11 @@ suspend fun build(s: Settings, day: String, seen: Set<String>): Edition = corout
 }
 
 /** Che cosa ha trovato l'app per quello che è stato scritto, o perché non l'ha trovato. */
+/** Il nome come lo si dice: "Repubblica" e "la Repubblica" sono lo stesso. */
+private fun spoken(name: String) = plain(name).trim().replace(Regex("^(il|la|lo) "), "")
+
 suspend fun findPaper(typed: String): Source {
-    KNOWN.firstOrNull { !it.kind.video && plain(it.name).removePrefix(" la") == plain(typed).removePrefix(" la") }?.let { return it }
+    KNOWN.firstOrNull { !it.kind.video && spoken(it.name) == spoken(typed) }?.let { return it }
     val address = (if (typed.contains("://")) typed else "https://$typed").replaceFirst("http://", "https://").trim()
     val host = runCatching { URI(address).host }.getOrNull()?.takeIf { it.contains('.') } ?: throw IOException("Non lo conosco per nome. Scrivi l'indirizzo del sito, per esempio ansa.it")
     KNOWN.firstOrNull { !it.kind.video && URI(it.ref).host.removePrefix("www.") == host.removePrefix("www.") }?.let { return it }

@@ -26,7 +26,12 @@ def foto(nome):
 def finche(cosa, prova, sec=45):
     fine = time.time() + sec
     while time.time() < fine:
-        n = nodi(); r = prova(n)
+        n = nodi()
+        # Il telefono virtuale, appena acceso, a volte blocca la sua schermata iniziale: si aspetta. Se si blocca la nostra app, la prova fallisce.
+        if any("isn't responding" in t[0] and 'Contenuti' not in t[0] for t in n):
+            w = next((t for t in n if t[0] == 'Wait'), None)
+            if w: adb('shell', 'input', 'tap', str(w[1]), str(w[2])); time.sleep(5); continue
+        r = prova(n)
         if r: return r
         time.sleep(1)
     foto('errore'); print('visto:', [t[0][:70] for t in n if t[0]])
@@ -52,8 +57,9 @@ def fonte(nome, video):
     scrivi(nome); tocca('Aggiungi', -1)
     finche(f'{nome} aggiunto', lambda n: n and not any(t[0] == 'Annulla' for t in n) and c_e(nome)(n), 60); bene(f'aggiunto {nome}')
 
+time.sleep(20)  # il telefono virtuale finisce di accendersi
 adb('install', sys.argv[1]); adb('logcat', '-b', 'crash', '-c', check=False)
-avvia(); finche('prima schermata', c_e('Le tue scelte')); foto('1-inizio'); bene('si installa e si apre')
+avvia(); finche('prima schermata', c_e('Le tue scelte'), 90); foto('1-inizio'); bene('si installa e si apre')
 tocca('+ Aggiungi', 0); scrivi('golf'); tocca('Aggiungi', -1); finche('interesse', lambda n: c_e('golf')(n) and not c_e('Annulla')(n)); bene('aggiunto un interesse')
 fonte('Internazionale', False); fonte('Nova Lectio', True); foto('2-scelte')
 tocca('Salva'); finche('lista del giorno', lambda n: c_e('Nova Lectio')(n) or c_e('Internazionale')(n) if not c_e('Sto cercando')(n) and not c_e('Salva')(n) else None, 90)
