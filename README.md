@@ -4,7 +4,7 @@ App Android che propone articoli e video secondo regole scelte da chi la usa: in
 
 ## Come sceglie
 
-Sta tutto in `Algo.kt`. Ogni interesse, giornale e canale mette un contenuto a turno, dal più recente ("Di più": due; "Di meno": uno ogni due giri). Un posto ogni N è per qualcosa di diverso, da fonti che non si seguono e che non parla degli interessi. Restano fuori i doppioni e gli articoli che il sito dichiara a pagamento (`isAccessibleForFree`).
+Sta tutto in `Algo.kt`. Ogni interesse, giornale e canale mette un contenuto a turno, dal più recente ("Di più": due; "Di meno": uno ogni due giri). Un posto ogni N è per qualcosa di diverso, da fonti che non si seguono e che non parla degli interessi. Restano fuori i doppioni e gli articoli che il sito dichiara a pagamento (`isAccessibleForFree`). Chi è abbonato a un giornale può mostrarli con un'opzione: si aprono sul sito, dove entra col suo account. L'app non vede la password.
 
 ## Da dove legge
 
@@ -22,3 +22,5 @@ Servono JDK 21 e Android SDK 35.
     ./gradlew :app:assembleDebug
     ./gradlew :app:testDebugUnitTest            # prove, e schermate in app/build/shots
     LIVE=1 ./gradlew :app:testDebugUnitTest     # anche le fonti vere
+
+La versione da distribuire si fa con `./gradlew :app:assembleRelease`. La chiave di firma sta fuori dal progetto; senza, si usa quella di prova. `.github/prova-telefono.py` usa l'app firmata su un telefono collegato, e GitHub lo fa su Android 8 e 15.

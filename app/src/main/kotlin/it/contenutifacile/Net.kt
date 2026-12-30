@@ -27,7 +27,7 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
 /** Si presenta per quello che è. Chi non vuole essere letto così, non viene letto. */
-const val AGENT = "ContenutiApp/0.1 (personal feed reader; Android)"
+const val AGENT = "ContenutiApp/1.0 (personal feed reader; Android)"
 private const val PER_SOURCE = 30
 
 class HttpError(val code: Int) : IOException("risposta $code")

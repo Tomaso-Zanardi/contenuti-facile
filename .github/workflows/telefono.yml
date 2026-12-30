@@ -1,0 +1,29 @@
+name: Prova su Android
+# Prende l'app firmata dalla pagina delle versioni e la usa davvero su due telefoni virtuali.
+on:
+  workflow_dispatch:
+    inputs: { versione: { default: v1.0.0 } }
+permissions: { contents: read }
+jobs:
+  telefono:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ api: 26, target: default }, { api: 35, target: google_apis }] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download ${{ inputs.versione }} -p Contenuti.apk
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          script: python3 .github/prova-telefono.py Contenuti.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "schermate-${{ matrix.api }}", path: "prova-*" }
